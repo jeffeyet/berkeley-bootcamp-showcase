@@ -31,6 +31,8 @@ Maintain one clear entry point and separate the program content. Keep payment an
 
 ## Demonstration and evaluation
 
+[Read the implementation and acceptance-test case study](case-study/README.md). Three public route/content checks passed on December 23, 2026; two content issues were identified. Registration delivery, payments, accessibility and business outcomes remain unverified.
+
 The live homepage is available and matches the combined source application as of December 23, 2026. Registration delivery, conversion, accessibility, and end-to-end tests have not been independently verified for this case study. A portfolio evaluation should show how those flows are tested and what remains unresolved.
 
 ## My role
