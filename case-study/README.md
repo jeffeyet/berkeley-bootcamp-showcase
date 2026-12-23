@@ -1,67 +1,42 @@
-# Case study: one website, two education markets
+# Berkeley Bootcamp: one website for executive and student education
 
-**Evidence date:** December 23, 2026. Public page inspection and read-only source review. No form submissions, payments, customer data access or production changes were performed.
+## Product objective
 
-## Business requirements
+Bring the executive and student programs under the same public website while preserving audience-specific program content and registration pathways.
 
-The Berkeley Innovation Group serves two audiences with different decisions to make. Executives need to understand how AI education applies to their organizations; students and families need to understand the learning experience, deliverables and enrollment process. The implementation provides a common entry point without forcing both audiences through the same content.
+## Actual implementation history
 
-The requirements below are reconstructed from the published experience and code, not represented as a signed client brief or original discovery interviews.
+The following dates and changes come from the existing source repository's commit history. The earlier prototype repository and the standalone student site also exist; the timeline below follows the combined application's documented development.
 
-| Requirement | Implementation evidence | Acceptance criterion |
+| Date | Existing commit or artifact | Change |
 | --- | --- | --- |
-| Visitors can identify the appropriate program | Shared landing page with separate program links | Both program links lead to their respective content |
-| Executives can compare offerings | Executive route presents session details and pricing | Program information and registration entry point are accessible |
-| Families can assess fit | Student route presents learning outcomes and parent resources | Program details and enrollment entry points are accessible |
-| Institutional affiliation is accurately represented | Public pages carry an affiliation disclaimer | No implication of UC Berkeley sponsorship |
-| Registration reaches the appropriate downstream system | Registration and marketing integrations are documented in the private implementation | A controlled test record is received, reconciled and removed with authorization |
+| Nov. 3, 2026 | `fddd1d7a34`, `1283eea64b` | Added sitemap and canonical website URLs; added analytics page tracking. |
+| Nov. 4, 2026 | `41d3837d7d` | Integrated Stripe checkout links. |
+| Nov. 17, 2026 | `a1642022b5` | Improved WhatsApp sharing metadata and primary image domain. |
+| Dec. 1, 2026 | `4a01a4fff8` | Added a program chooser homepage, moved executive content to /executive, imported student content under /students. |
+| Dec. 1, 2026 | `d82d620269` | Refined program gateway copy and executive call to action. |
+| Dec. 9, 2026 | `c67cd1ff3b` | Increased text sizes and upper-left logos. |
 
-## Architecture and implementation decisions
-
-The combined React/TypeScript application uses TanStack Start/Router and Vite. The gateway and program-specific layouts isolate audience content while sharing infrastructure. The implementation was developed with Lovable and AI-assisted development; the case study does not claim sole code authorship.
+## Architectural change
 
 ```mermaid
 flowchart TD
-  A[Shared program gateway] --> B[Student program]
-  A --> C[Executive program]
-  B --> D[Student enrollment and parent resources]
-  C --> E[Executive registration]
-  D --> F[Marketing and registration systems]
-  E --> F
+  A[Shared program chooser] --> B[Executive program]
+  A --> C[Student program]
+  B --> D[Executive registration pathway]
+  C --> E[Student enrollment pathway]
 ```
 
-The diagram describes the user journey and intended integration boundaries, not verified end-to-end data delivery.
+The source routes confirm this architecture. The gateway is implemented in the application's root route; the executive and student sections each have their own layout and child routes.
 
-## Demonstration: public user journeys
+## Existing evidence and remaining verification
 
-| Check | Evidence | Result |
-| --- | --- | --- |
-| Gateway content loads | [Homepage](https://berkeleybootcamp.ai/) | Pass |
-| Student link leads to program content | [Student program](https://berkeleybootcamp.ai/students) | Pass |
-| Executive link leads to program content | [Executive program](https://berkeleybootcamp.ai/executive) | Pass |
-| Student program dates are current | Student page advertises summer 2026 on the evidence date | Needs content review |
-| Executive prerequisites are fully specified | Executive page still contains a bracketed placeholder for the supported AI platform and plan | Needs content review |
-| End-to-end registration delivery | No controlled submission performed | Not tested |
-| Payment and confirmation | No transaction performed | Not tested |
-| Responsive layout and accessibility | Text retrieval is not an interactive browser audit | Not tested |
+The source roadmap records completed payment-link wiring, registration form integration, confirmation/failure handling, and mobile and desktop program-page review. It separately records an outstanding task to confirm that a real registration reaches the downstream marketing system because read-back access was unavailable.
 
-Three route/content checks passed and two content issues were observed. These are point-in-time observations, not production uptime, user satisfaction, conversion or accessibility metrics.
+A roadmap check mark is evidence of a recorded implementation status, not an independent end-to-end test by this portfolio review. Conversion, enrollment, accessibility, payment completion and measured user outcomes are not claimed.
 
-## Outcomes and evaluation plan
+The live application is available at [berkeleybootcamp.ai](https://berkeleybootcamp.ai/). The existing source code includes both program routes; the exact hosting account's production repository binding has not been independently confirmed here.
 
-Observed delivery: a public website with distinct program experiences. The advertised learning outcomes are program objectives, not independently measured student or executive outcomes.
+## Source record
 
-To evaluate the website, track gateway-to-program click-through by audience, registration completion among visitors who start registration, confirmed downstream record delivery, mobile task completion and accessibility audit findings. Report the numerator, denominator, measurement window and privacy constraints. Do not publish participant records. No measured conversion improvement or enrollment result is claimed.
-
-## FDE lesson
-
-A deployed interface is only one part of delivery. An engineer should trace a user requirement through implementation, test the real workflow, document failures and identify who owns remediation. The two content issues above are examples of why launch does not end verification.
-
-## Next steps
-
-1. Confirm approved student program dates and executive platform requirements with the program owner before changing copy.
-2. Run a controlled, authorized registration test using synthetic test data; verify the downstream record and remove it.
-3. Establish a baseline for each user journey and assess changes against the baseline.
-4. Confirm the hosting provider's linked repository before archiving older implementations.
-
-Programs are offered by The Berkeley Innovation Group, not by or on behalf of the University of California, Berkeley.
+Reviewed existing combined application commit history, root and program layout routes, and `roadmap.md`. No original prompt transcript or numbered PRD was found in the reviewed material, so none has been fabricated. Private implementation files, integration settings and participant records remain private.
